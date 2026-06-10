@@ -120,3 +120,40 @@ def _save(fig, out: Path) -> Path:
     fig.savefig(out, dpi=120)
     plt.close(fig)
     return out
+
+
+def main() -> None:
+    """Re-evaluate the saved bundle on the held-out test set (no retraining).
+
+    Loads the committed artifacts, rebuilds the same stratified test split,
+    scores it with the saved calibrated model at the shipped threshold, prints
+    the metric bundle, and regenerates the test diagnostic plots.
+    """
+    import json
+
+    from ml_project import config
+    from ml_project.artifacts import load_artifacts
+    from ml_project.data import build_dataset, split_dataset
+
+    bundle = load_artifacts()
+    X, y = build_dataset()
+    (X_te, y_te) = split_dataset(X, y)["test"]
+    Xte = bundle.preprocessor.transform(X_te)
+    scores = bundle.model.predict_proba(Xte)[:, 1]
+
+    metrics = compute_metrics(
+        y_te.to_numpy(), scores, bundle.threshold, beta=config.settings.fbeta
+    )
+    fig_dir = config.REPORTS_FIGURES
+    plot_roc(y_te, scores, fig_dir / "test_roc.png")
+    plot_pr(y_te, scores, fig_dir / "test_pr.png")
+    plot_confusion(y_te, scores, bundle.threshold, fig_dir / "test_confusion.png")
+    plot_calibration(y_te, scores, fig_dir / "test_calibration.png")
+
+    print(f"[evaluate] model={bundle.metadata.get('production_model')} "
+          f"version={bundle.metadata.get('model_version')}")
+    print(json.dumps(metrics, indent=2))
+
+
+if __name__ == "__main__":
+    main()
