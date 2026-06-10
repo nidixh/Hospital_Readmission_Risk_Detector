@@ -34,7 +34,8 @@ def test_index_landing_page(client):
     resp = client.get("/")
     assert resp.status_code == 200
     assert "text/html" in resp.headers["content-type"]
-    assert "Hospital Readmission Risk API" in resp.text
+    assert "readmission risk" in resp.text.lower()
+    assert "Try a prediction" in resp.text
 
 
 def test_health(client):

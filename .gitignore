@@ -30,6 +30,9 @@ env/
 # Env / secrets
 .env
 
+# Local editor / tooling config
+.claude/
+
 # OS / editor
 .DS_Store
 Thumbs.db

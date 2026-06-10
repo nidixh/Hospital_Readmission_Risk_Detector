@@ -34,13 +34,16 @@ Dataset: [UCI *Diabetes 130-US Hospitals (1999–2008)*](https://archive.ics.uci
 ## Quickstart
 
 ```bash
+git clone https://github.com/nidixh/Hospital_Readmission_Risk_Detector.git
+cd Hospital_Readmission_Risk_Detector
+
 make setup     # venv + pip install -r requirements.txt   (Windows: .\tasks.ps1 setup)
 make data      # download + extract UCI dataset -> data/raw/
 make eda       # (optional) regenerate committed figures
 make train     # train LogReg, HistGBM, MLP; calibrate; log to MLflow; save bundle
 make eval      # (re)evaluate via the training entrypoint
-make test      # pytest (21 tests)
-make serve     # uvicorn -> http://127.0.0.1:8000/docs
+make test      # pytest (22 tests)
+make serve     # web UI -> http://127.0.0.1:8000/   ·   API docs -> /docs
 ```
 
 The trained model bundle is **committed** under `models/`, so `make serve`,
@@ -168,9 +171,19 @@ trade when an intervention is cheap and a missed readmission is expensive. F-bet
 
 | Endpoint | Purpose |
 |---|---|
+| `GET /` | **Web UI** — a guided page that explains the tool in plain language, lets you load example patients, and scores them live (see below). |
 | `GET /health` | Liveness + loaded model version. |
 | `POST /predict` | Validated batch; returns calibrated probability + decision (at the calibrated threshold) per record. |
 | `GET /metrics` | Monitoring summary (below). |
+
+### Web interface
+
+Open `http://127.0.0.1:8000/` after `make serve`. The page ([`app/landing.py`](app/landing.py))
+is built for non-technical users: number inputs that can't go below zero, one-click
+example patients (low / typical / high risk), and a result explained in plain words —
+the estimated readmission probability, whether to **flag for follow-up**, and what the
+decision cutoff means and why it isn't 50%. It calls `POST /predict` live and is fully
+self-contained (no external assets), so it also works inside the deployed image.
 
 ```bash
 make serve
@@ -251,7 +264,7 @@ curl https://<user>-<space>.hf.space/health
 ```
 src/ml_project/   config, data, features, preprocessing, models/, train, evaluate, threshold, drift, artifacts
 app/              FastAPI service: schemas, main (/predict /health /metrics), monitoring
-tests/            pytest: data, preprocessing, threshold, api (21 tests)
+tests/            pytest: data, preprocessing, threshold, api (22 tests)
 notebooks/        01_eda.ipynb
 reports/          model_comparison.md + figures/ (committed plots)
 models/           committed trained bundle (preprocessor, model, threshold, profile, metadata)
