@@ -56,9 +56,23 @@ Windows PowerShell users: `.\tasks.ps1 setup`, `.\tasks.ps1 data`, etc.
 
 ---
 
+## EDA highlights
+
+Full analysis in [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb); figures are committed under `reports/figures/`.
+
+- **Imbalanced target (~9% positive)** — drives the choice of PR-AUC and threshold calibration.
+
+  ![Class balance](reports/figures/class_balance.png)
+
+- **Prior inpatient visits are the strongest simple signal** — readmission rate climbs from the 9% base rate to ~35% for patients with 5+ prior inpatient visits.
+
+  ![Readmission by prior inpatient visits](reports/figures/readmission_by_prior_inpatient.png)
+
+- **Risk rises with age**, and **primary-diagnosis group** matters once ICD-9 codes are collapsed into ~9 clinical chapters (`reports/figures/readmission_by_age.png`, `readmission_by_diag_group.png`).
+- **Structured missingness** — `weight` (~97%) and `payer_code` (~40%) are dropped; `medical_specialty` missingness is kept as its own category rather than mode-imputed.
+
 ## Sections (filled in as the build progresses)
 
-- [ ] EDA highlights
 - [ ] Preprocessing & leakage controls
 - [ ] Imbalance handling
 - [ ] Model comparison table
