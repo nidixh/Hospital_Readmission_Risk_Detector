@@ -20,7 +20,9 @@ from contextlib import asynccontextmanager
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 
+from app.landing import render_landing
 from app.monitoring import PredictionMonitor
 from app.schemas import (
     HealthResponse,
@@ -68,6 +70,12 @@ def _predict_frame(bundle, records: list[PatientRecord]) -> tuple[np.ndarray, li
     Xt = bundle.preprocessor.transform(X)
     proba = bundle.model.predict_proba(Xt)[:, 1]
     return proba, feature_dicts
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def index() -> str:
+    """Human-friendly landing page with live model stats and a try-it form."""
+    return render_landing(app.state.bundle)
 
 
 @app.get("/health", response_model=HealthResponse)
