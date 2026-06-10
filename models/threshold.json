@@ -1,0 +1,9 @@
+{
+  "threshold": 0.09430496019595835,
+  "method": "expected_cost",
+  "cost_fn": 10.0,
+  "cost_fp": 1.0,
+  "fbeta": 2.0,
+  "fbeta_threshold": 0.07989347536617843,
+  "calibration": "isotonic"
+}

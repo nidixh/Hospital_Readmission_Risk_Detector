@@ -1,0 +1,93 @@
+{
+  "model_version": "v20260610124644",
+  "trained_at": "2026-06-10T12:46:44.658756+00:00",
+  "git_sha": "b3e305d",
+  "production_model": "hist_gbm",
+  "n_features": 154,
+  "train_base_rate": 0.08979854264894985,
+  "feature_columns": [
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses",
+    "admission_type_id",
+    "discharge_disposition_id",
+    "admission_source_id",
+    "metformin",
+    "repaglinide",
+    "nateglinide",
+    "chlorpropamide",
+    "glimepiride",
+    "acetohexamide",
+    "glipizide",
+    "glyburide",
+    "tolbutamide",
+    "pioglitazone",
+    "rosiglitazone",
+    "acarbose",
+    "miglitol",
+    "troglitazone",
+    "tolazamide",
+    "examide",
+    "citoglipton",
+    "insulin",
+    "glyburide-metformin",
+    "glipizide-metformin",
+    "glimepiride-pioglitazone",
+    "metformin-rosiglitazone",
+    "metformin-pioglitazone",
+    "race",
+    "gender",
+    "age",
+    "medical_specialty",
+    "max_glu_serum",
+    "A1Cresult",
+    "change",
+    "diabetesMed",
+    "diag_1",
+    "diag_2",
+    "diag_3"
+  ],
+  "comparison": {
+    "logreg": {
+      "val_pr_auc": 0.1528611813955998,
+      "val_roc_auc": 0.6424690753052821,
+      "test_pr_auc": 0.16492571475976012,
+      "test_roc_auc": 0.6398808224839572
+    },
+    "hist_gbm": {
+      "val_pr_auc": 0.16419316638934695,
+      "val_roc_auc": 0.6438332591236817,
+      "test_pr_auc": 0.1697153686299419,
+      "test_roc_auc": 0.6457531567824218
+    },
+    "torch_mlp": {
+      "val_pr_auc": 0.1648225680058281,
+      "val_roc_auc": 0.6507057846751232,
+      "test_pr_auc": 0.16934027197639356,
+      "test_roc_auc": 0.6431526657686581
+    }
+  },
+  "test_metrics": {
+    "roc_auc": 0.6437886146971824,
+    "pr_auc": 0.16133846623414452,
+    "brier": 0.07939749243384742,
+    "threshold": 0.09430496019595835,
+    "precision": 0.1313695615371593,
+    "recall": 0.6173428798727129,
+    "fbeta": 0.35482395976223136,
+    "recall_at_precision_0.3": 0.07319013524264122,
+    "confusion_matrix": {
+      "tn": 7610,
+      "fp": 5131,
+      "fn": 481,
+      "tp": 776
+    },
+    "n": 13998,
+    "positives": 1257
+  }
+}

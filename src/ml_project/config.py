@@ -33,8 +33,12 @@ class Settings(BaseSettings):
 
     # Cost-sensitive threshold calibration. Only the *ratio* matters.
     # A missed 30-day readmission (FN) is far costlier than an unnecessary
-    # follow-up call (FP), so cost_fn >> cost_fp.
-    cost_fn: float = 5.0
+    # follow-up call (FP). Order-of-magnitude clinical economics: an avoidable
+    # readmission runs ~$10-15k while a post-discharge intervention (nurse call,
+    # med review) is ~$1k, so we default FN:FP = 10:1. Note this must clear the
+    # class prior (~10:1 here) before the cost-optimal threshold favors recall
+    # at all -- a deliberate, documented choice, not an arbitrary one.
+    cost_fn: float = 10.0
     cost_fp: float = 1.0
 
     # F-beta for the recall-favoring alternative threshold (beta>1 favors recall).
