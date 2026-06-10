@@ -1,0 +1,17 @@
+# Slim serving dependencies for the Hugging Face Spaces Docker image.
+# Deliberately EXCLUDES torch, mlflow, matplotlib, jupyter: the production
+# model is the scikit-learn HistGradientBoosting pipeline, so the serving
+# image needs only sklearn + the web stack. This keeps the image small and
+# the build fast (a cost / cold-start win).
+
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.4.2
+scipy==1.13.1
+joblib==1.4.2
+
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+pydantic-settings==2.2.1
+python-dotenv==1.0.1

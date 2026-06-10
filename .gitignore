@@ -1,0 +1,39 @@
+# Data (downloaded, never committed)
+data/raw/
+data/processed/
+
+# MLflow local store
+mlruns/
+
+# Monitoring runtime logs
+logs/
+*.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+
+# Env / secrets
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Notebook executed copies
+notebooks/*.nbconvert.ipynb
