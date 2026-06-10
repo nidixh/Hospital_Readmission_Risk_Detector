@@ -61,9 +61,11 @@ REPORTS_FIGURES: Path = PROJECT_ROOT / "reports" / "figures"
 RAW_CSV: Path = DATA_RAW / "diabetic_data.csv"
 
 # UCI: "Diabetes 130-US hospitals for years 1999-2008" (dataset id 296).
+# Canonical zip on the UCI ML repository mirror; contains
+# dataset_diabetes/diabetic_data.csv and IDS_mapping.csv.
 UCI_ZIP_URL: str = (
-    "https://archive.ics.uci.edu/static/public/296/"
-    "diabetes+130+us+hospitals+for+years+1999+2008.zip"
+    "https://archive.ics.uci.edu/ml/machine-learning-databases/"
+    "00296/dataset_diabetes.zip"
 )
 
 # --- Target ----------------------------------------------------------------
